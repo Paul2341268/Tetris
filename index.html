@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Tetris Battle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="player-column">
+            <h2>YOU</h2>
+            <div class="game-board">
+                <canvas id="tetris" width="240" height="400"></canvas>
+            </div>
+            <div class="hold-next-panel">
+                <div class="info-box"><h3>HOLD</h3><canvas id="hold" width="80" height="80"></canvas></div>
+                <div class="info-box"><h3>NEXT</h3><canvas id="next" width="80" height="80"></canvas></div>
+            </div>
+        </div>
+
+        <div class="center-column">
+            <div id="score-box" class="info-box score-box">
+                <h3>SCORE</h3>
+                <div id="score">0</div>
+            </div>
+            <div id="level-box" class="info-box">
+                <h3>LEVEL</h3>
+                <div id="level">0</div>
+            </div>
+            
+            <div class="controls-box">
+                <p>Move: ← →</p>
+                <p>Rotate: ↑</p>
+                <p>Drop: ↓ / Space</p>
+                <p>Hold: C / Shift</p>
+                <p>Pause: P</p>
+            </div>
+        </div>
+
+        <div class="ai-column hidden" id="ai-container">
+            <h2 id="ai-title">AI (NORMAL)</h2>
+            <div class="game-board">
+                <canvas id="ai-tetris" width="240" height="400"></canvas>
+            </div>
+            <div class="hold-next-panel">
+                 <div class="info-box"><h3>NEXT</h3><canvas id="ai-next" width="80" height="80"></canvas></div>
+            </div>
+        </div>
+
+        <div id="overlay" class="overlay">
+            <h1 id="overlay-title" class="title-logo">TETRIS<br>BATTLE</h1>
+            
+            <div id="menu-main" class="menu-screen">
+                <button onclick="showModeSelect()">START GAME</button>
+            </div>
+
+            <div id="menu-mode" class="menu-screen hidden">
+                <button onclick="startGame('arcade')">ARCADE MODE</button>
+                <button onclick="showDifficulty()">PLAYER vs AI</button>
+                <button class="btn-back" onclick="showMainMenu()">Back</button>
+            </div>
+
+            <div id="menu-diff" class="menu-screen hidden">
+                <button onclick="startGame('pvai', 'easy')">EASY</button>
+                <button onclick="startGame('pvai', 'normal')">NORMAL</button>
+                <button onclick="startGame('pvai', 'hard')">HARD</button>
+                <button onclick="startGame('pvai', 'hell')" style="color: #ff3333; font-weight: bold;">HELL</button>
+                <button class="btn-back" onclick="showModeSelect()">Back</button>
+            </div>
+
+            <div id="menu-pause" class="menu-screen hidden">
+                <h2 style="color: #fff; margin-bottom: 20px;">PAUSED</h2>
+                <button onclick="togglePause()">RESUME</button>
+                <button class="btn-back" onclick="showMainMenu()">MAIN MENU</button>
+            </div>
+
+            <div id="menu-gameover" class="menu-screen hidden">
+                <p id="game-result">GAME OVER</p>
+                <p>Score: <span id="final-score">0</span></p>
+                <button onclick="showMainMenu()">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="tetris.js"></script>
+</body>
+</html>
